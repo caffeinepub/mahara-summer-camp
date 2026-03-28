@@ -1,0 +1,63 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  darkMode: ["class"],
+  content: ["./index.html", "./src/**/*.{ts,tsx,js,jsx}"],
+  theme: {
+    extend: {
+      fontFamily: {
+        heading: ["Baloo 2", "cursive"],
+        subheading: ["Space Grotesk", "sans-serif"],
+        logo: ["Space Grotesk", "sans-serif"],
+        body: ["Nunito", "sans-serif"],
+      },
+      colors: {
+        border: "hsl(var(--border))",
+        input: "hsl(var(--input))",
+        ring: "hsl(var(--ring))",
+        background: "hsl(var(--background))",
+        foreground: "hsl(var(--foreground))",
+        primary: { DEFAULT: "hsl(var(--primary))", foreground: "hsl(var(--primary-foreground))" },
+        secondary: { DEFAULT: "hsl(var(--secondary))", foreground: "hsl(var(--secondary-foreground))" },
+        destructive: { DEFAULT: "hsl(var(--destructive))", foreground: "hsl(var(--destructive-foreground))" },
+        muted: { DEFAULT: "hsl(var(--muted))", foreground: "hsl(var(--muted-foreground))" },
+        accent: { DEFAULT: "hsl(var(--accent))", foreground: "hsl(var(--accent-foreground))" },
+        popover: { DEFAULT: "hsl(var(--popover))", foreground: "hsl(var(--popover-foreground))" },
+        card: { DEFAULT: "hsl(var(--card))", foreground: "hsl(var(--card-foreground))" },
+        brand: {
+          teal: "#7ECFC0",
+          "teal-light": "#E8F8F5",
+          "teal-dark": "#5db5a6",
+          blue: "#7BA7DC",
+          "blue-light": "#EAF2FB",
+          pink: "#F4AECF",
+          "pink-dark": "#e891ba",
+          purple: "#C4AADB",
+          "purple-dark": "#ab8ec9",
+          lime: "#BDDF26",
+          "lime-dark": "#a0c01e",
+          yellow: "#F5E63B",
+          "yellow-dark": "#d9c930",
+        },
+      },
+      borderRadius: {
+        lg: "var(--radius)",
+        md: "calc(var(--radius) - 2px)",
+        sm: "calc(var(--radius) - 4px)",
+      },
+      boxShadow: { card: "0 4px 20px rgba(0,0,0,0.08)" },
+      keyframes: {
+        "accordion-down": { from: { height: "0" }, to: { height: "var(--radix-accordion-content-height)" } },
+        "accordion-up": { from: { height: "var(--radix-accordion-content-height)" }, to: { height: "0" } },
+        "fade-in-up": { from: { opacity: "0", transform: "translateY(24px)" }, to: { opacity: "1", transform: "translateY(0)" } },
+        "whatsapp-pulse": { "0%, 100%": { boxShadow: "0 0 0 0 rgba(126,207,192,0.5)" }, "50%": { boxShadow: "0 0 0 14px rgba(126,207,192,0)" } },
+      },
+      animation: {
+        "accordion-down": "accordion-down 0.2s ease-out",
+        "accordion-up": "accordion-up 0.2s ease-out",
+        "fade-in-up": "fade-in-up 0.7s ease forwards",
+        "whatsapp-pulse": "whatsapp-pulse 2s ease-in-out infinite",
+      },
+    },
+  },
+  plugins: [require("tailwindcss-animate")],
+};
