@@ -38,16 +38,59 @@ export default function HeroSection() {
         style={{ background: "rgba(20,40,60,0.30)" }}
       />
 
-      <div className="relative z-10 text-center px-4 max-w-4xl mx-auto pt-20 pb-16">
+      <div className="relative z-10 w-full max-w-4xl mx-auto px-4 pt-20 pb-16 text-center">
+        {/* Welcome heading — bigger */}
         <div
-          className="animate-fade-in-up"
+          className="animate-fade-in-up mb-2"
           style={{ animationDelay: "0.1s", opacity: 0 }}
         >
+          <p
+            className="text-3xl sm:text-4xl md:text-5xl font-bold text-white/90 font-heading leading-snug"
+            style={{ textShadow: "0 2px 12px rgba(0,0,0,0.3)" }}
+          >
+            Welcome to
+          </p>
+          <p
+            className="text-4xl sm:text-5xl md:text-6xl font-bold font-heading leading-snug"
+            style={{
+              color: "#D4F04A",
+              textShadow: "0 2px 12px rgba(0,0,0,0.3)",
+            }}
+          >
+            Mahara's Summer Camp 2026
+          </p>
+        </div>
+
+        {/* Batch 1 highlight badge */}
+        <div
+          className="animate-fade-in-up mb-5"
+          style={{ animationDelay: "0.15s", opacity: 0 }}
+        >
+          <span
+            className="inline-flex items-center gap-2 font-bold px-6 py-2.5 rounded-full text-base shadow-xl font-subheading border-2"
+            style={{
+              background: "#FF6B35",
+              color: "#fff",
+              borderColor: "#fff",
+              textShadow: "0 1px 4px rgba(0,0,0,0.25)",
+              boxShadow:
+                "0 0 0 4px rgba(255,107,53,0.35), 0 4px 20px rgba(0,0,0,0.25)",
+            }}
+          >
+            📅 Batch 1 Starting April 1st — Enroll Now!
+          </span>
+        </div>
+
+        {/* Main heading — slightly smaller */}
+        <div
+          className="animate-fade-in-up"
+          style={{ animationDelay: "0.2s", opacity: 0 }}
+        >
           <h1
-            className="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-6 leading-tight font-heading"
+            className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-6 leading-tight font-heading"
             style={{ textShadow: "0 4px 20px rgba(0,0,0,0.35)" }}
           >
-            This Summer… Don’t Just Keep Your Child Busy.
+            This Summer… Don't Just Keep Your Child Busy.
             <span className="block text-brand-yellow mt-1">
               Transform Them.
             </span>
@@ -68,7 +111,7 @@ export default function HeroSection() {
         </div>
 
         <div
-          className="animate-fade-in-up flex flex-wrap items-center justify-center gap-3 mb-6"
+          className="animate-fade-in-up flex flex-wrap justify-center items-center gap-3 mb-6"
           style={{ animationDelay: "0.45s", opacity: 0 }}
         >
           <span className="inline-flex items-center gap-2 bg-brand-pink text-gray-900 font-bold px-5 py-2 rounded-full text-sm shadow-lg font-subheading">
@@ -83,7 +126,7 @@ export default function HeroSection() {
         </div>
 
         <div
-          className="animate-fade-in-up flex flex-wrap items-center justify-center gap-3"
+          className="animate-fade-in-up flex flex-wrap justify-center items-center gap-3"
           style={{ animationDelay: "0.5s", opacity: 0 }}
         >
           <a

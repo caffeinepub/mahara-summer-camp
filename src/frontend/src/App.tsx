@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import AdminPage from "./components/AdminPage";
 import BenefitsSection from "./components/BenefitsSection";
 import FinalCTASection from "./components/FinalCTASection";
 import FloatingWhatsApp from "./components/FloatingWhatsApp";
@@ -12,6 +13,8 @@ import SolutionSection from "./components/SolutionSection";
 import UrgencySection from "./components/UrgencySection";
 import WhyMaharaSection from "./components/WhyMaharaSection";
 
+const isAdmin = window.location.pathname.startsWith("/admin");
+
 export default function App() {
   const [showModal, setShowModal] = useState(false);
   const [modalDismissed, setModalDismissed] = useState(false);
@@ -23,9 +26,8 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (modalDismissed) return;
+    if (isAdmin || modalDismissed) return;
     const timer = setTimeout(triggerModal, 5000);
-
     const onScroll = () => {
       if (window.scrollY > window.innerHeight * 0.5) {
         triggerModal();
@@ -42,6 +44,10 @@ export default function App() {
     setShowModal(false);
     setModalDismissed(true);
   };
+
+  if (isAdmin) {
+    return <AdminPage />;
+  }
 
   return (
     <div className="min-h-screen font-body">

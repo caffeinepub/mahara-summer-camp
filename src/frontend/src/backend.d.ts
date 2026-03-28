@@ -7,5 +7,23 @@ export interface None {
     __kind__: "None";
 }
 export type Option<T> = Some<T> | None;
+export interface LeadDTO {
+    id: bigint;
+    age: string;
+    name: string;
+    timestamp: bigint;
+    phone: string;
+}
+export interface SubmitLeadDTO {
+    age: string;
+    name: string;
+    timestamp: bigint;
+    phone: string;
+}
 export interface backendInterface {
+    clearLeads(): Promise<void>;
+    getLead(id: bigint): Promise<LeadDTO>;
+    getLeadCount(): Promise<bigint>;
+    getLeads(): Promise<Array<LeadDTO>>;
+    submitLead(lead: SubmitLeadDTO): Promise<void>;
 }

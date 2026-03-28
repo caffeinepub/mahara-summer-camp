@@ -1,15 +1,32 @@
 import { useState } from "react";
+import { useActor } from "../hooks/useActor";
 
 interface Props {
   onClose: () => void;
 }
 
 export default function LeadCaptureModal({ onClose }: Props) {
+  const { actor } = useActor();
   const [form, setForm] = useState({ name: "", age: "", phone: "" });
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitting(true);
+    try {
+      if (actor) {
+        await actor.submitLead({
+          name: form.name,
+          age: form.age,
+          phone: form.phone,
+          timestamp: BigInt(Date.now() * 1_000_000),
+        });
+      }
+    } catch {
+      // Don't block UX on error
+    }
+    setSubmitting(false);
     setSubmitted(true);
   };
 
@@ -44,10 +61,10 @@ export default function LeadCaptureModal({ onClose }: Props) {
           <div className="text-center py-6" data-ocid="lead.success_state">
             <div className="text-6xl mb-4">🎉</div>
             <h3 className="text-2xl font-bold text-[#1A1A1A] mb-2 font-heading">
-              You’re All Set!
+              You're All Set!
             </h3>
             <p className="text-[#666] mb-6 font-body">
-              We’ll contact you soon to confirm your enrollment. Can’t wait to
+              We'll contact you soon to confirm your enrollment. Can't wait to
               meet your child! 🌟
             </p>
             <button type="button" onClick={onClose} className="btn-green px-8">
@@ -57,10 +74,10 @@ export default function LeadCaptureModal({ onClose }: Props) {
         ) : (
           <>
             <h2 className="text-2xl font-bold text-[#1A1A1A] text-center mb-2 font-heading">
-              Reserve My Child’s Spot!
+              Reserve My Child's Spot!
             </h2>
             <p className="text-[#666] text-center text-sm mb-6 font-body">
-              Limited spots available — register now before they’re gone!
+              Limited spots available — register now before they're gone!
             </p>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
@@ -88,7 +105,7 @@ export default function LeadCaptureModal({ onClose }: Props) {
                   htmlFor="child-age"
                   className="block text-sm font-semibold text-[#444] mb-1 font-subheading"
                 >
-                  Child’s Age *
+                  Child's Age *
                 </label>
                 <select
                   id="child-age"
@@ -132,10 +149,11 @@ export default function LeadCaptureModal({ onClose }: Props) {
               </div>
               <button
                 type="submit"
-                className="w-full btn-green text-base py-4 mt-2"
+                disabled={submitting}
+                className="w-full btn-green text-base py-4 mt-2 disabled:opacity-60 disabled:cursor-not-allowed"
                 data-ocid="lead.submit.button"
               >
-                🎯 Reserve My Child’s Spot
+                {submitting ? "Submitting..." : "🎯 Reserve My Child's Spot"}
               </button>
             </form>
           </>

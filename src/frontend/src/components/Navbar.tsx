@@ -21,10 +21,11 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <a href="/" className="flex items-center gap-2" data-ocid="nav.link">
-            <span className="text-2xl">🌟</span>
-            <span className="text-xl font-bold text-brand-teal font-logo">
-              Mahara Schools
-            </span>
+            <img
+              src="/assets/mahara-logo.png"
+              alt="Mahara Schools"
+              className="h-16 w-auto object-contain"
+            />
           </a>
 
           <nav className="hidden md:flex items-center gap-6">

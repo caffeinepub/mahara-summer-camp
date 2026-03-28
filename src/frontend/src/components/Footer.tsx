@@ -26,10 +26,11 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-10">
           <div>
             <div className="flex items-center gap-2 mb-3">
-              <span className="text-3xl">🌟</span>
-              <span className="text-2xl font-bold text-brand-yellow font-logo">
-                Mahara Schools
-              </span>
+              <img
+                src="/assets/mahara-logo.png"
+                alt="Mahara Schools"
+                className="h-20 w-auto object-contain"
+              />
             </div>
             <p className="text-white/70 text-sm leading-relaxed font-body">
               Nurturing Young Minds Since Day One.

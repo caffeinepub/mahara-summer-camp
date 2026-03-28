@@ -89,10 +89,98 @@ export class ExternalBlob {
         return this;
     }
 }
+export interface LeadDTO {
+    id: bigint;
+    age: string;
+    name: string;
+    timestamp: bigint;
+    phone: string;
+}
+export interface SubmitLeadDTO {
+    age: string;
+    name: string;
+    timestamp: bigint;
+    phone: string;
+}
 export interface backendInterface {
+    clearLeads(): Promise<void>;
+    getLead(id: bigint): Promise<LeadDTO>;
+    getLeadCount(): Promise<bigint>;
+    getLeads(): Promise<Array<LeadDTO>>;
+    submitLead(lead: SubmitLeadDTO): Promise<void>;
 }
 export class Backend implements backendInterface {
     constructor(private actor: ActorSubclass<_SERVICE>, private _uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, private _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, private processError?: (error: unknown) => never){}
+    async clearLeads(): Promise<void> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.clearLeads();
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.clearLeads();
+            return result;
+        }
+    }
+    async getLead(arg0: bigint): Promise<LeadDTO> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.getLead(arg0);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.getLead(arg0);
+            return result;
+        }
+    }
+    async getLeadCount(): Promise<bigint> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.getLeadCount();
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.getLeadCount();
+            return result;
+        }
+    }
+    async getLeads(): Promise<Array<LeadDTO>> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.getLeads();
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.getLeads();
+            return result;
+        }
+    }
+    async submitLead(arg0: SubmitLeadDTO): Promise<void> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.submitLead(arg0);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.submitLead(arg0);
+            return result;
+        }
+    }
 }
 export interface CreateActorOptions {
     agent?: Agent;

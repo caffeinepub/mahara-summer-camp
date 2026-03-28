@@ -8,10 +8,52 @@
 
 import { IDL } from '@icp-sdk/core/candid';
 
-export const idlService = IDL.Service({});
+export const LeadDTO = IDL.Record({
+  'id' : IDL.Nat,
+  'age' : IDL.Text,
+  'name' : IDL.Text,
+  'timestamp' : IDL.Int,
+  'phone' : IDL.Text,
+});
+export const SubmitLeadDTO = IDL.Record({
+  'age' : IDL.Text,
+  'name' : IDL.Text,
+  'timestamp' : IDL.Int,
+  'phone' : IDL.Text,
+});
+
+export const idlService = IDL.Service({
+  'clearLeads' : IDL.Func([], [], []),
+  'getLead' : IDL.Func([IDL.Nat], [LeadDTO], ['query']),
+  'getLeadCount' : IDL.Func([], [IDL.Nat], ['query']),
+  'getLeads' : IDL.Func([], [IDL.Vec(LeadDTO)], ['query']),
+  'submitLead' : IDL.Func([SubmitLeadDTO], [], []),
+});
 
 export const idlInitArgs = [];
 
-export const idlFactory = ({ IDL }) => { return IDL.Service({}); };
+export const idlFactory = ({ IDL }) => {
+  const LeadDTO = IDL.Record({
+    'id' : IDL.Nat,
+    'age' : IDL.Text,
+    'name' : IDL.Text,
+    'timestamp' : IDL.Int,
+    'phone' : IDL.Text,
+  });
+  const SubmitLeadDTO = IDL.Record({
+    'age' : IDL.Text,
+    'name' : IDL.Text,
+    'timestamp' : IDL.Int,
+    'phone' : IDL.Text,
+  });
+  
+  return IDL.Service({
+    'clearLeads' : IDL.Func([], [], []),
+    'getLead' : IDL.Func([IDL.Nat], [LeadDTO], ['query']),
+    'getLeadCount' : IDL.Func([], [IDL.Nat], ['query']),
+    'getLeads' : IDL.Func([], [IDL.Vec(LeadDTO)], ['query']),
+    'submitLead' : IDL.Func([SubmitLeadDTO], [], []),
+  });
+};
 
 export const init = ({ IDL }) => { return []; };
